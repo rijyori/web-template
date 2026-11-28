@@ -5,7 +5,10 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; }
 body {
-  background: var(--bg);
+  min-height: 100vh;
+  /* 테마의 모서리 빛(--bg-glow, 없으면 생략)을 단색 --bg 위에. 긴 페이지에서도 화면 모서리에 머문다 */
+  background: var(--bg-glow, linear-gradient(transparent, transparent)), var(--bg);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font);
   line-height: 1.6;
@@ -29,6 +32,14 @@ a { color: var(--accent); }
 .theme button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* 오른쪽 위 고정 자리 (노치 피함) */
 .theme.corner { position: absolute; top: calc(env(safe-area-inset-top) + 16px); right: 16px; z-index: 5; }
+/* 페이지 위쪽에서 .theme.corner 자리로 비워 둘 높이. 본문 위 여백에 더해 쓴다:
+   padding-top: calc(env(safe-area-inset-top) + var(--corner-gap) + 16px) */
+:root { --corner-gap: 64px; }
+/* 터치가 주 입력인 기기(폰·태블릿)에서는 숨기고 그 자리도 비우지 않는다 — 시스템 설정을 따른다 (theme.js도 저장값을 무시한다) */
+@media (hover: none) and (pointer: coarse) {
+  .theme { display: none; }
+  :root { --corner-gap: 0px; }
+}
 
 /* ---------- 둥근 버튼 (아이콘 하나) ---------- */
 .round-btn {

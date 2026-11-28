@@ -18,7 +18,7 @@ core/
   base.css    바탕(배경·글자·폰트) + 부품. 색은 전부 테마 변수만 쓴다
   ui.js       toast(), modal() — ES module
 themes/
-  sumikko.css 스밋코구라시 파스텔 (따뜻한 베이지·복숭아·민트·하늘·라벤더)
+  sumikko.css 스밋코구라시 파스텔 (따뜻한 베이지·복숭아·민트·하늘·라벤더 + 모서리 빛)
 example/
   index.html  전부 붙인 예시
 ```
@@ -59,6 +59,10 @@ example/
   쿠키가 없으면 `localStorage.theme`을 쓴다. 사파리는 스크립트로 쓴 쿠키를 7일로 줄이므로 페이지를 열 때마다 다시 써서 늘린다.
 - `<html data-theme="light|dark">`를 붙인다 (`auto`면 없음). 테마 CSS가 이 속성과 시스템 설정을 보고 색을 정한다.
 - `.theme` 안의 `button[data-theme]`를 누르면 바뀐다. 버튼이 나중에 생겨도 된다 (문서 전체에서 클릭을 받는다).
+- **터치가 주 입력인 기기**(`(hover: none) and (pointer: coarse)` — 폰·태블릿, 가로 모드 포함)에서는 `.theme` 토글을 숨기고(`base.css`) 저장값을 읽지도 쓰지도 않아 늘 `auto`(시스템 설정)다.
+  너비가 아니라 입력 장치로 가르므로 터치스크린 노트북은 토글이 보이고, 태블릿에 키보드·마우스를 붙이면 토글과 저장값이 돌아온다.
+- `.theme.corner` 자리를 비워 둘 때는 고정값 대신 `var(--corner-gap)`을 쓴다 (토글이 보이면 64px, 숨으면 0):
+  `padding-top: calc(env(safe-area-inset-top) + var(--corner-gap) + 16px)`.
 - 바뀌면 `document`에 `themechange` 이벤트 (`detail: { mode, dark }`). canvas처럼 CSS 밖에서 쓰는 색은 이걸 듣고 다시 읽는다:
   ```js
   document.addEventListener('themechange', () => { lineColor = getComputedStyle(document.documentElement).getPropertyValue('--grid').trim(); });
@@ -111,6 +115,7 @@ example/
 | `--hover`, `--shadow` | 눌림·호버 바탕, 그림자 |
 | `--t1` ~ `--t4` | 메뉴·강조용 파스텔 4색 (t1은 토글 선택 표시) |
 | `--grid`, `--user` | 판·격자 선, 사용자 입력 글자 (게임용) |
+| `--bg-glow` | (선택) `--bg` 위에 깔 배경 그림. `radial-gradient(...)` 여러 개를 쉼표로. 없으면 단색 |
 
 `color-scheme`도 라이트 `light`, 다크 `dark`로 둔다 (스크롤바·폼 요소 색).
 
